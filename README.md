@@ -265,3 +265,4 @@ None of these has been run against live services yet. The tests cover them with 
 This repo uses [gatework](docs/gatework/context.md): a brief before code, a failing test first, and evidence in the pull request. Agent rules are in `AGENTS.md`.
 
 Trial line for PR artifacts, not for merge.
+Second trial line.

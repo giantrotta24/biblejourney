@@ -262,4 +262,4 @@ None of these has been run against live services yet. The tests cover them with 
 
 ## How changes are made
 
-This repo uses [gatework](docs/gatework/context.md): a brief before code, a failing test first, and evidence in the pull request. Agent rules are in `AGENTS.md`.
+This repo uses [gatework](docs/gatework/context.md): a brief before code, a failing test first, and evidence in the pull request. The task docs and decisions are in `docs/gatework/`. The tooling itself is installed locally.

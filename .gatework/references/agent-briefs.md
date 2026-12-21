@@ -8,7 +8,7 @@ Read the repo's own config into each brief at dispatch time: `gatework config ge
 
 ## Research agent · strongest tier
 
-Dispatched by `gw-intake`. **A verification pass over a trusted input, not an investigation of a suspect one.**
+Dispatched by `gw-intake`, for full tasks only. **A verification pass over a trusted input, not an investigation of a suspect one.**
 
 > Trace `<task id and title>` into the code and confirm the plan applies as written. Code root: `<absolute repo path>`.
 >
@@ -49,7 +49,7 @@ Dispatched by `gw-implement`, after gate 1 when run under `gw-build`. The brief 
 >
 > **Branch.** The orchestrator already created and checked out `<branch>`. Confirm it with `git branch --show-current` and stop if it differs. Do not create, switch, or delete branches, and do not touch remotes.
 >
-> **Before touching anything,** confirm `git status` is clean. Never stash, reset, clean, or check out over someone's uncommitted work. Never run `git clean`, `git rm`, `git restore`, `git checkout -- <path>`, or `git stash`: they throw away work.
+> **Before touching anything,** run `gatework tree check`; it must exit 0. It ignores `docs/gatework/`, which gatework writes at every stage. Never stash, reset, clean, or check out over someone's uncommitted work. Never run `git clean`, `git rm`, `git restore`, `git checkout -- <path>`, or `git stash`: they throw away work.
 >
 > **Test first, in this order.** Write a failing test and run it. Confirm it fails **for the right reason**, not merely that it is red. Then the smallest change that makes it pass. Then refactor with the test green.
 >
@@ -59,7 +59,7 @@ Dispatched by `gw-implement`, after gate 1 when run under `gw-build`. The brief 
 >
 > **Reuse before writing.** Grep for an existing helper before writing one. Repetition is worth extracting at three real instances, not two, and never propose an abstraction without naming its consumers.
 >
-> **Claim green only from a full, unfiltered run** of `<test command>`, plus `<typecheck>` and `<lint>` where set. A filtered run silently skips every test outside the filter, including the one you just wrote. Filter while iterating; never filter the run you report.
+> **Run focused checks while you work:** the tests you wrote or changed and their neighbors, plus `<typecheck>` and `<lint>` where set. Report them by name as focused, never as green or as the suite. When `gatework config get env.up` is set, run each one through `gatework env exec -- <command>` so it reaches this run's environment. The full, unfiltered `<test command>` runs once, on the final head, after review; a filtered run silently skips every test outside the filter, so it never stands in for that run.
 >
 > **Commit, but do not push.** Follow the repo's commit conventions. The orchestrator pushes after reading your report. **Do not open a pull request.**
 >
@@ -73,21 +73,35 @@ Dispatched by `gw-verify`, after the orchestrator pushes. Independent of whoever
 
 > Prove that `<task id>` works on `<branch>` at `<SHA>` in `<absolute repo path>`. Do not trust the implementer's report; reproduce it.
 >
-> **Before state:** `<exactly what "before" means here: the bug reproduced on <default branch>, or the feature absent (which flag off, which entry point missing)>`. Getting this wrong produces two captures that look identical and prove nothing.
+> **Before state:** `<exactly what "before" means here: the bug reproduced on <base branch>, or the feature absent (which flag off, which entry point missing)>`. Getting this wrong produces two captures that look identical and prove nothing. `<base branch>` is the PR's base: `<parent branch>` for a stacked unit, otherwise `<default branch>`.
 >
-> **Run the checks unfiltered:** `<test>`, `<typecheck>`, `<lint>`. Record each by name with its result.
+> **Run focused checks:** the new and changed tests and their neighbors, plus `<typecheck>` and `<lint>` where set. Record each by name with its result, as focused, run through `gatework env exec --` when `env.up` is set. The full, unfiltered suite runs once on the final head, not here.
 >
-> **Confirm the new test can fail:** revert the source change (not the test), run the test, see red, restore, and confirm `git status` is clean and HEAD is `<SHA>`. Report the real output. If the restore check fails, the run is void: say so.
+> **Confirm the new test can fail:** revert the source change (not the test), run the test, see red, restore, and confirm `gatework tree check` exits 0 and HEAD is `<SHA>`. Report the real output. If the restore check fails, the run is void: say so.
 >
-> **If the change is visible,** capture before and after running the identical flow both times.
+> **Capture decision:** `<capture | no capture, from .gatework/references/evidence.md → Visuals>`. When it is capture, capture before and after running the identical flow both times.
+> - **Before, then after, never the reverse.** When the branch changes schema or seed data, do not run before again once after has run, unless the browser command resets that state; say which applies.
 > - **Flow:** `<numbered steps: the route, what to click, what to look at>`
 > - **The difference:** `<what is absent or broken before and present or fixed after>`
-> - To capture before without a flag: overwrite the changed files with `git show origin/<default branch>:<path>`, capture, then restore them and confirm the tree is clean and HEAD unchanged before capturing after.
+> - **Live run:** `<the output of gatework app check>`. Boot the app only through `gatework app`, never by hand: the CLI owns the process group, the port, the readiness wait, and the logs, and it refuses to start a second copy of a running app.
+>   - When `app.up` is set: `gatework app up --ref origin/<base branch>`, run the flow at the URL it prints, capture, `gatework app down --ref origin/<base branch>`. Then `gatework app up`, the same flow, capture, `gatework app down`. The two can run side by side on different ports. When `env.up` is set, each slot gets its own environment from `gatework app`, so before and after never share one; start nothing by hand.
+>   - When `app.browser` is a command (the repo's own browser tests): `gatework app browse --ref origin/<base branch>`, then `gatework app browse`. The evidence is both exit codes, both log paths, and whatever the command captures.
+>   - A boot that fails is evidence, not an obstacle: report the log tail `gatework app up` prints. Do not start the app another way.
+>   - End with `gatework app status` printing `No app running`.
+> - With no `[app]` config, capture before without a flag this way: overwrite the changed files with `git show origin/<base branch>:<path>`, capture, then restore them and confirm `gatework tree check` exits 0 and HEAD is unchanged before capturing after.
 > - If a criterion came from a design mock, compare the after capture with the mock, not only with before. A before/after pair proves the change happened, not that it matches the design.
 > - A placement criterion is checked by containment in the element that draws the boundary, not by DOM order; DOM order passes for the right placement and the wrong one alike.
-> - Save captures to `<absolute scratch path>` outside the repo and return their paths, not images.
+> - Save captures to `<absolute scratch path>` outside the repo and return their paths and what each shows, not images. The orchestrator writes the verify document from your report and publishes it; never call gh.
 >
-> **If the change has no UI** (an endpoint, a policy, a migration), run a before/after request demo instead: the same request matrix against `<default branch>` and the branch, covering the unauthenticated caller, the wrong-role caller, the right-role caller, and any forged input the change must ignore. Read back what each request wrote. The transcript is the evidence.
+> **If the change has no UI** (an endpoint, a policy, a migration), run a before/after request demo instead: the same requests against `<base branch>` and the branch, covering the inputs the change handles, the ones it rejects, and any forged input it must ignore. Read back what each request wrote. The transcript is the evidence.
+> - **When the path sits behind auth or roles,** add the unauthenticated caller, the wrong-role caller, and the right-role caller.
+> - **When it does not,** skip those rows and write one line saying where you checked: `No auth boundary: <route, middleware, or policy file:line> applies none to this path.` Review verifies that line.
+>
+> **If `gatework app check` printed `diagram: required`,** draw the walkthrough diagram of the source paths listed under that line, as `.gatework/references/evidence.md` → *Visuals* says for scope and labels. Save it to `<absolute scratch path>` and return its path.
+>
+> **Keep the output.** Save the raw output of every check and demo you cite to `<absolute scratch path>`, and quote from those files. A claim whose only output is an error (a sandbox refusal, a failed boot) is unproven: report it as such.
+>
+> **Done when:** `<the brief's Done-when lines>`. Report each as proven by a check that ran, argued from the code, or failing, with the output or the `file:line` at `<SHA>` behind it.
 >
 > **Accounts and data.** Create and confirm any local test data and test accounts you need. Never ask for credentials, and never type a real credential into anything.
 >

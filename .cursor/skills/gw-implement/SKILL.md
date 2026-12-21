@@ -10,7 +10,7 @@ Read the brief in `docs/gatework/tasks/<id>.md`. Read `.gatework/references/cont
 ## Before dispatching
 
 - **The branch exists and is checked out.** Under gw-build the orchestrator created it.
-- **The tree is clean.** Never stash or branch over someone's uncommitted work.
+- **The tree is clean outside the brain:** `gatework tree check` exits 0. The brain is gatework's own state, written at every stage. Never stash or branch over someone's uncommitted work.
 - **A headless run can write here.** Contracts → *Dispatching a coding agent* says what a missing allow list looks like. If it is missing, stop and say so.
 
 ## Dispatch
@@ -21,4 +21,4 @@ Fill `.gatework/references/agent-briefs.md` → *Implementing agent* from the br
 
 - **Read the unverified list first.**
 - Check the diff stat against the brief. Anything outside scope goes back, not forward.
-- Log it: `gatework task note <id> evidence -` with the report's commands and output on stdin, and `gatework task note <id> log "implemented at <sha>"`.
+- Log it: `gatework task note <id> evidence -` with the report's commands and output on stdin, and `gatework task stage <id> implement "<sha>"`.

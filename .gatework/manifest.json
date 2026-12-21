@@ -1,97 +1,177 @@
 {
-  "version": "0.1.0",
+  "version": "0.11.2",
   "files": {
+    ".agents/skills/gw-audit/SKILL.md": {
+      "kind": "managed",
+      "hash": "242c5a481716aeae631ea528eb1193d25fd40be4c5e5db18825eb02bc000595f"
+    },
     ".agents/skills/gw-brief/SKILL.md": {
       "kind": "managed",
-      "hash": "c5b74bc068955e985bae1a007b906d7706b7ae47523f68d37970d278415ca79a"
+      "hash": "7b67bec57d6573dfbdf7d397580d7f655e2eb9a93fe9acc80056b74d88dcb7e3"
     },
     ".agents/skills/gw-build/SKILL.md": {
       "kind": "managed",
-      "hash": "b242e577a83816fd4f8b8b6c17856d79ae47a1f08caf103039842f0e0212731c"
+      "hash": "b52fb60b96277ac0db016e8f023404fb2b2b533803997199e973a12c967ac4ff"
+    },
+    ".agents/skills/gw-grill/SKILL.md": {
+      "kind": "managed",
+      "hash": "9a5afcbbfedaf5107f2bde2503c45b6bbb5cf8ab4be9a75d29649e431238b7cd"
     },
     ".agents/skills/gw-implement/SKILL.md": {
       "kind": "managed",
-      "hash": "ecc360b77f0ef5b76f0c493fbac976d13c216a024bb10819e14b87b8b592b370"
+      "hash": "77746dcc6311214a187df6653d689520b9eb4380592efdf5d2d390934c824f8e"
     },
     ".agents/skills/gw-intake/SKILL.md": {
       "kind": "managed",
-      "hash": "28337e9eb8c184afb675251d1901f1b680d9037243839bba77bacaf729e73c3d"
+      "hash": "b7b9ac4fd8c9dedc7bc3d90fa321ef456e5a7f4be2f0552199ef9ad442d2e8b6"
+    },
+    ".agents/skills/gw-landed/SKILL.md": {
+      "kind": "managed",
+      "hash": "8d05d1dd3d061cbf2de84e6510c77be930b2d512a9665110d7fee2476962e508"
     },
     ".agents/skills/gw-review/SKILL.md": {
       "kind": "managed",
-      "hash": "c79e6d82f6d67a67b80ae8a559d118a82844e3290e766e96d4eb6f80c8c0e9fb"
+      "hash": "56bffbf57b3375f155b1974e5405071701701a5e8fc55c01a259d5e63dc7c2b3"
+    },
+    ".agents/skills/gw-scan/SKILL.md": {
+      "kind": "managed",
+      "hash": "fe9ebcd7a35f8ee901ed3312e19cc81d75338f5790847147b015ebab0cb78b76"
+    },
+    ".agents/skills/gw-tickets/SKILL.md": {
+      "kind": "managed",
+      "hash": "052e942c9a0743c214e0980dd1b4a82ce677a65b8c49d083e15ca6d7b10d9cd3"
     },
     ".agents/skills/gw-verify/SKILL.md": {
       "kind": "managed",
-      "hash": "b58ad41df84fb467e39a64797ce6e898873ee18bf6b258a3bceb8fac6a0e3bf1"
+      "hash": "d54d375789978ae5bda154ec104d44e95b77b1e98bfc1841b0fc24e4876ec460"
+    },
+    ".claude/skills/gw-audit/SKILL.md": {
+      "kind": "managed",
+      "hash": "242c5a481716aeae631ea528eb1193d25fd40be4c5e5db18825eb02bc000595f"
     },
     ".claude/skills/gw-brief/SKILL.md": {
       "kind": "managed",
-      "hash": "c5b74bc068955e985bae1a007b906d7706b7ae47523f68d37970d278415ca79a"
+      "hash": "7b67bec57d6573dfbdf7d397580d7f655e2eb9a93fe9acc80056b74d88dcb7e3"
     },
     ".claude/skills/gw-build/SKILL.md": {
       "kind": "managed",
-      "hash": "b242e577a83816fd4f8b8b6c17856d79ae47a1f08caf103039842f0e0212731c"
+      "hash": "e9fec8c5f3c664d2e20bbd40b2add4151a55d822bb0df0b8074608e7a20561e1"
+    },
+    ".claude/skills/gw-grill/SKILL.md": {
+      "kind": "managed",
+      "hash": "9a5afcbbfedaf5107f2bde2503c45b6bbb5cf8ab4be9a75d29649e431238b7cd"
     },
     ".claude/skills/gw-implement/SKILL.md": {
       "kind": "managed",
-      "hash": "ecc360b77f0ef5b76f0c493fbac976d13c216a024bb10819e14b87b8b592b370"
+      "hash": "77746dcc6311214a187df6653d689520b9eb4380592efdf5d2d390934c824f8e"
     },
     ".claude/skills/gw-intake/SKILL.md": {
       "kind": "managed",
-      "hash": "28337e9eb8c184afb675251d1901f1b680d9037243839bba77bacaf729e73c3d"
+      "hash": "b7b9ac4fd8c9dedc7bc3d90fa321ef456e5a7f4be2f0552199ef9ad442d2e8b6"
+    },
+    ".claude/skills/gw-landed/SKILL.md": {
+      "kind": "managed",
+      "hash": "8d05d1dd3d061cbf2de84e6510c77be930b2d512a9665110d7fee2476962e508"
     },
     ".claude/skills/gw-review/SKILL.md": {
       "kind": "managed",
-      "hash": "c79e6d82f6d67a67b80ae8a559d118a82844e3290e766e96d4eb6f80c8c0e9fb"
+      "hash": "56bffbf57b3375f155b1974e5405071701701a5e8fc55c01a259d5e63dc7c2b3"
+    },
+    ".claude/skills/gw-scan/SKILL.md": {
+      "kind": "managed",
+      "hash": "fe9ebcd7a35f8ee901ed3312e19cc81d75338f5790847147b015ebab0cb78b76"
+    },
+    ".claude/skills/gw-tickets/SKILL.md": {
+      "kind": "managed",
+      "hash": "052e942c9a0743c214e0980dd1b4a82ce677a65b8c49d083e15ca6d7b10d9cd3"
     },
     ".claude/skills/gw-verify/SKILL.md": {
       "kind": "managed",
-      "hash": "b58ad41df84fb467e39a64797ce6e898873ee18bf6b258a3bceb8fac6a0e3bf1"
+      "hash": "d54d375789978ae5bda154ec104d44e95b77b1e98bfc1841b0fc24e4876ec460"
+    },
+    ".cursor/skills/gw-audit/SKILL.md": {
+      "kind": "managed",
+      "hash": "242c5a481716aeae631ea528eb1193d25fd40be4c5e5db18825eb02bc000595f"
     },
     ".cursor/skills/gw-brief/SKILL.md": {
       "kind": "managed",
-      "hash": "c5b74bc068955e985bae1a007b906d7706b7ae47523f68d37970d278415ca79a"
+      "hash": "7b67bec57d6573dfbdf7d397580d7f655e2eb9a93fe9acc80056b74d88dcb7e3"
     },
     ".cursor/skills/gw-build/SKILL.md": {
       "kind": "managed",
-      "hash": "b242e577a83816fd4f8b8b6c17856d79ae47a1f08caf103039842f0e0212731c"
+      "hash": "288151a576cf2ca3b6542cba5dc55f05ca182ed509f63e40d5b4a6dc1b6ef940"
+    },
+    ".cursor/skills/gw-grill/SKILL.md": {
+      "kind": "managed",
+      "hash": "9a5afcbbfedaf5107f2bde2503c45b6bbb5cf8ab4be9a75d29649e431238b7cd"
     },
     ".cursor/skills/gw-implement/SKILL.md": {
       "kind": "managed",
-      "hash": "ecc360b77f0ef5b76f0c493fbac976d13c216a024bb10819e14b87b8b592b370"
+      "hash": "77746dcc6311214a187df6653d689520b9eb4380592efdf5d2d390934c824f8e"
     },
     ".cursor/skills/gw-intake/SKILL.md": {
       "kind": "managed",
-      "hash": "28337e9eb8c184afb675251d1901f1b680d9037243839bba77bacaf729e73c3d"
+      "hash": "b7b9ac4fd8c9dedc7bc3d90fa321ef456e5a7f4be2f0552199ef9ad442d2e8b6"
+    },
+    ".cursor/skills/gw-landed/SKILL.md": {
+      "kind": "managed",
+      "hash": "8d05d1dd3d061cbf2de84e6510c77be930b2d512a9665110d7fee2476962e508"
     },
     ".cursor/skills/gw-review/SKILL.md": {
       "kind": "managed",
-      "hash": "c79e6d82f6d67a67b80ae8a559d118a82844e3290e766e96d4eb6f80c8c0e9fb"
+      "hash": "56bffbf57b3375f155b1974e5405071701701a5e8fc55c01a259d5e63dc7c2b3"
+    },
+    ".cursor/skills/gw-scan/SKILL.md": {
+      "kind": "managed",
+      "hash": "fe9ebcd7a35f8ee901ed3312e19cc81d75338f5790847147b015ebab0cb78b76"
+    },
+    ".cursor/skills/gw-tickets/SKILL.md": {
+      "kind": "managed",
+      "hash": "052e942c9a0743c214e0980dd1b4a82ce677a65b8c49d083e15ca6d7b10d9cd3"
     },
     ".cursor/skills/gw-verify/SKILL.md": {
       "kind": "managed",
-      "hash": "b58ad41df84fb467e39a64797ce6e898873ee18bf6b258a3bceb8fac6a0e3bf1"
+      "hash": "d54d375789978ae5bda154ec104d44e95b77b1e98bfc1841b0fc24e4876ec460"
     },
     ".gatework/config.toml": {
       "kind": "config",
       "hash": "e75edd511f57adaf9077b4b829be9d202585f4b8ec30e61466ed7980847ea8a6"
     },
+    ".gatework/NOTICE.md": {
+      "kind": "managed",
+      "hash": "5a28c845106b6e112b553f2c87ae3b3deb75d45e5cd589252c3247050b797e0c"
+    },
     ".gatework/references/agent-briefs.md": {
       "kind": "managed",
-      "hash": "2f34b709363dbc5ea72c04d13a7d6b1a91ea5007dbcb72c13e312cd734f46d1f"
+      "hash": "43d21dbb348130bcbf867a5907f20417ea45401a250d9b9016abbd6513d82d3d"
+    },
+    ".gatework/references/audit-briefs.md": {
+      "kind": "managed",
+      "hash": "d72ca9b2f17b7277a47abeafae7efd501859b4b80d503abb340345e9fb8b8a87"
+    },
+    ".gatework/references/autopilot.md": {
+      "kind": "managed",
+      "hash": "ecac51ab484a5c16c212ee1e7384f00758a0c62588b56853e9d6739494c584a4"
     },
     ".gatework/references/contracts.md": {
       "kind": "managed",
-      "hash": "49a6eb15cd930a6d5410c9ed3d3136f94589a02b31cf6f273ae6b304fcabf48f"
+      "hash": "92db873acd39c160859c23b3501b6fcff2e57ee802f3ff9bdfddcbd0e36a75eb"
+    },
+    ".gatework/references/evidence.md": {
+      "kind": "managed",
+      "hash": "e87b5dd0167276d6222634d2f2bd643b034b62fcf4ac0a6b301c83ebb6a9e97a"
+    },
+    ".gatework/references/findings.md": {
+      "kind": "managed",
+      "hash": "8d83fced90a9ab1fedf6965df2598da790110d477e6115db817fe640e7f5785d"
     },
     ".gatework/references/reviewer-briefs.md": {
       "kind": "managed",
-      "hash": "a0241b86ba79cca3f6b1f7c725dbc3da649b6c9c4e67b1cf1abd573ab36d37e7"
+      "hash": "2b3aa9e4299bc06f21351c5f5b0745898237ceee92795fc1b80ff6c89d17f4b2"
     },
     "AGENTS.md": {
       "kind": "block",
-      "hash": "d7a895fa9cba751304f85fcdb3f67ca8d7718302a9603e0d266891faf3d1fdb0"
+      "hash": "ba4d9c4c45d03a50b02235685b86d45630e4f3b3b719ac6d4485afc29b7bc9eb"
     },
     "CLAUDE.md": {
       "kind": "block",
@@ -109,5 +189,6 @@
       "kind": "seed",
       "hash": "b39e40a50f2f772b9fc346daf09129649f8591a57f5b334a22c72f374d61e5b4"
     }
-  }
+  },
+  "landed_since": "2026-12-20"
 }

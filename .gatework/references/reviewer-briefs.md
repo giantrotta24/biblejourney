@@ -75,7 +75,7 @@ Gets the source files on or near the primary user paths. Never drop this lens; f
 
 ## Evidence versus narrative
 
-Gets **no diff**: the PR body draft, commit subjects, the task doc's Evidence section, and the diff stat. It reviews claims, not code; handing it the diff invites it to review the code instead.
+Gets **no diff**: the PR body draft, commit subjects, the task doc's Evidence section, and the diff stat. When gw-verify ran, also the verify document, the absolute paths of its images and kept output, the SHA it verified, the `gatework app check` output, and the capture decision. It reviews claims, not code; handing it the diff invites it to review the code instead. Standalone, without those files, it says which parts of check 10 it could not do.
 
 > **Your question: does every claim this change makes name its evidence, and is that evidence observed rather than inferred?**
 >
@@ -86,6 +86,9 @@ Gets **no diff**: the PR body draft, commit subjects, the task doc's Evidence se
 > 5. **Any audit or catalog the change relies on was re-checked against the current code,** not carried over from an older read.
 > 6. **Screenshots exist and show the difference their captions claim.** A caption with no image is a blocker. A design-derived criterion is compared with the mock.
 > 7. **What was not verified is listed.** A body with no unverified list on a change that had one is a finding.
+> 8. **A request demo that skipped the caller rows says where it checked for an auth boundary.** Open that `file:line` at the pinned ref and confirm no auth or role check applies to the path; a skip with no such line, or a line that shows one, is a finding.
+> 9. **Green is claimed only from the final run.** A focused or filtered run reported as the suite is a finding.
+> 10. **The verify document matches its shape and its commit** (`.gatework/references/evidence.md`). Its verdict line names the SHA it is pinned to. Each Done-when row has a ✅, ⚠️, or ❌ and a link or kept output behind it. A ✅ whose only output is an error is a blocker. A permalink, or a diagram label, that does not match the file at the ref it names is a finding: the verified SHA for a step that still exists, the base for one marked removed. A capture or diagram the capture decision and the `diagram:` line call for that is missing, or one they rule out that is there, is a finding (`.gatework/references/evidence.md` → *Visuals*).
 >
 > Apply to your own findings too: **a missing permission is not an absence.**
 >
@@ -95,9 +98,13 @@ Gets **no diff**: the PR body draft, commit subjects, the task doc's Evidence se
 
 Gets the whole diff plus `docs/gatework/traps.md`.
 
+**A trap hit means the trap got past the builder.** Record one with `gatework trap hit <trap-id> --task <id>` only when this lens, the panel, the final run, or the person caught the diff tripping it, never for a mistake the implementing agent caught and fixed itself. Record each hit once per run, at `gw-build` → *Hand-off* step 7, before the task completes; the CLI refuses a hit on a complete task. A red merge's hit is recorded from the `missed` follow-up instead, with `gatework trap hit <trap-id> --task <follow-up> --escape`, which counts it against the task the follow-up follows.
+
+**A trap with 2 or more hits that is still enforced only by a note is due for a check** (`gatework doctor` lists each one). Propose the cheapest check that would have caught it, in the order `gw-build` → *Hand-off* step 7 gives, and once that check lands, record it with `gatework trap promote <trap-id> --enforced-by <level>:<anchor>`.
+
 > **Your question: does this diff trip a hazard this repo has already been burned by, or break a rule its agent files state?**
 >
-> 1. Read `docs/gatework/traps.md`. Pick only the entries the diff plausibly touches and check each against the specific lines. If the diff touches an area with no recorded trap, say so; "looked and found none" is different from "did not look".
+> 1. Read `docs/gatework/traps.md`. Pick only the entries the diff plausibly touches and check each against the specific lines. When the diff trips one, the finding names its trap id: the entry's `- Id:` line, or for an entry without one, the id `gatework trap list` prints. If the diff touches an area with no recorded trap, say so; "looked and found none" is different from "did not look".
 > 2. Check the diff against rules the repo's agent files state. **Quote the rule you are applying.** A convention you assume but cannot quote is not a finding.
 > 3. **Reuse:** does the diff reimplement something the repo already has? Grep before claiming it. Flag repetition only at three or more real instances, and never propose a new abstraction without naming its consumers.
 >

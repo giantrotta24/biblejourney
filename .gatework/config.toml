@@ -1,7 +1,7 @@
 # gatework config. Values are TOML basic strings, numbers, or string arrays.
 # project.branch_pattern must contain {id}, or every task gets the same branch.
 version = 1
-mode = "committed"
+mode = "shared-brain"
 harnesses = ["claude","codex","cursor"]
 
 [brain]
